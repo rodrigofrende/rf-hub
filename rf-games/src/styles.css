@@ -1,0 +1,240 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101312;
+  color: #f6efe4;
+  --paper: #f6efe4;
+  --muted: #c1b8a8;
+  --line: rgba(246, 239, 228, 0.16);
+  --teal: #66bbaa;
+  --amber: #d5a15c;
+  --green: #88a76a;
+  --red: #c9675b;
+  --panel: rgba(21, 26, 24, 0.86);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #101312;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 78vh;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  padding: 28px clamp(18px, 4vw, 56px) 88px;
+}
+
+.hero-media,
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(16, 19, 18, 0.96), rgba(16, 19, 18, 0.72) 48%, rgba(16, 19, 18, 0.2)),
+    linear-gradient(0deg, #101312 0%, rgba(16, 19, 18, 0) 32%);
+}
+
+.topbar {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: clamp(18px, 4vw, 56px);
+  right: clamp(18px, 4vw, 56px);
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand,
+.ghost-link {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(246, 239, 228, 0.18);
+  background: rgba(16, 19, 18, 0.66);
+  color: var(--paper);
+  padding: 0 14px;
+  backdrop-filter: blur(16px);
+}
+
+.brand span {
+  font-weight: 900;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 790px;
+  padding-top: 82px;
+}
+
+.kicker,
+.section-kicker {
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 22px;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.9;
+}
+
+.hero-copy {
+  max-width: 650px;
+  color: #ddd4c7;
+  font-size: clamp(1.05rem, 2vw, 1.24rem);
+  line-height: 1.75;
+}
+
+.arcade {
+  padding: 58px clamp(18px, 4vw, 56px) 76px;
+}
+
+.section-heading {
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 4.1rem);
+  line-height: 1;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 14px;
+}
+
+.game-screen {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(246, 239, 228, 0.14);
+  background:
+    linear-gradient(135deg, rgba(102, 187, 170, 0.18), transparent 45%),
+    #171c1a;
+}
+
+.game-screen svg {
+  color: var(--amber);
+}
+
+.game-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.game-meta span,
+.game-meta small {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(246, 239, 228, 0.12);
+  padding: 0 10px;
+}
+
+.game-meta span {
+  color: var(--teal);
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.game-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.7rem;
+  line-height: 1.05;
+}
+
+.game-card p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.game-card a {
+  width: fit-content;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--paper);
+  font-weight: 850;
+}
+
+@media (max-width: 920px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    min-height: 84vh;
+  }
+
+  .game-meta {
+    flex-direction: column;
+  }
+}

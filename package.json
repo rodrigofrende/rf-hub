@@ -1,0 +1,14 @@
+{
+  "name": "rf-brand-universes",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Workspace local para prototipar la constelacion RF antes de separar repos.",
+  "scripts": {
+    "build": "pnpm --recursive build",
+    "dev:hub": "pnpm --filter rf-hub dev",
+    "dev:dev": "pnpm --filter rf-dev dev",
+    "dev:music": "pnpm --filter rf-music dev",
+    "dev:games": "pnpm --filter rf-games dev"
+  },
+  "devDependencies": {}
+}

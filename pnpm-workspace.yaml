@@ -1,0 +1,9 @@
+packages:
+  - "rf-hub"
+  - "rf-dev"
+  - "rf-music"
+  - "rf-games"
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true
