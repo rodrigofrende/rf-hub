@@ -1,0 +1,39 @@
+.rf-grid-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(139, 92, 246, 0.2), transparent 70%),
+    radial-gradient(40% 35% at 82% 12%, rgba(232, 121, 249, 0.1), transparent 70%);
+}
+
+/* Grid retro en perspectiva */
+.rf-grid-backdrop::before {
+  content: "";
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: 42%;
+  bottom: -14%;
+  background-image:
+    linear-gradient(rgba(167, 139, 250, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.18) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(620px) rotateX(62deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 70%, transparent);
+}
+
+/* Scanlines sutiles */
+.rf-grid-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(244, 242, 250, 0.02) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.6;
+}

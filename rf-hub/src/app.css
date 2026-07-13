@@ -1,0 +1,10 @@
+/* Shell del hub: fondo global y ajustes de página. */
+body {
+  background:
+    radial-gradient(80% 60% at 50% -10%, rgba(19, 14, 30, 0.9), transparent 70%),
+    var(--rf-bg);
+}
+
+main {
+  min-height: 60vh;
+}

@@ -1,0 +1,95 @@
+/* RF Void — tokens de marca. Fuente de verdad del design system. */
+:root {
+  color-scheme: dark;
+
+  /* Color base */
+  --rf-bg: #0b0812;
+  --rf-surface: #130e1e;
+  --rf-panel: rgba(19, 14, 30, 0.72);
+  --rf-panel-strong: rgba(19, 14, 30, 0.9);
+
+  /* Violeta principal */
+  --rf-primary-300: #c4b5fd;
+  --rf-primary-400: #a78bfa;
+  --rf-primary-500: #8b5cf6;
+  --rf-primary-600: #7c3aed;
+
+  /* Magenta eléctrico */
+  --rf-accent: #e879f9;
+
+  /* Texto (contraste AA sobre --rf-bg) */
+  --rf-text: #f4f2fa;
+  --rf-text-muted: #a9a3b8;
+
+  /* Bordes */
+  --rf-line: rgba(167, 139, 250, 0.16);
+  --rf-line-strong: rgba(167, 139, 250, 0.34);
+
+  /* Acento por universo */
+  --rf-uni-fit: #2dd4bf;
+  --rf-uni-dev: #a78bfa;
+  --rf-uni-music: #f472b6;
+  --rf-uni-games: #22d3ee;
+
+  /* Tono activo (lo pisa [data-tone]) */
+  --rf-tone: var(--rf-primary-400);
+  --rf-tone-soft: rgba(167, 139, 250, 0.14);
+
+  /* Tipografía (self-hosted vía @fontsource) */
+  --rf-font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --rf-font-body: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --rf-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas,
+    monospace;
+
+  /* Espaciado (base 4px) */
+  --rf-space-1: 4px;
+  --rf-space-2: 8px;
+  --rf-space-3: 12px;
+  --rf-space-4: 16px;
+  --rf-space-5: 20px;
+  --rf-space-6: 24px;
+  --rf-space-8: 32px;
+  --rf-space-10: 40px;
+  --rf-space-12: 48px;
+  --rf-space-16: 64px;
+
+  /* Radios */
+  --rf-radius-sm: 6px;
+  --rf-radius-md: 10px;
+  --rf-radius-lg: 16px;
+  --rf-radius-full: 999px;
+
+  /* Glow */
+  --rf-glow-primary: 0 0 24px rgba(139, 92, 246, 0.35);
+  --rf-glow-accent: 0 0 24px rgba(232, 121, 249, 0.3);
+
+  /* Motion */
+  --rf-motion-fast: 120ms;
+  --rf-motion-base: 240ms;
+  --rf-motion-slow: 420ms;
+  --rf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index */
+  --rf-z-topbar: 50;
+  --rf-z-skip: 100;
+}
+
+[data-tone="fit"] {
+  --rf-tone: var(--rf-uni-fit);
+  --rf-tone-soft: rgba(45, 212, 191, 0.14);
+}
+
+[data-tone="dev"] {
+  --rf-tone: var(--rf-uni-dev);
+  --rf-tone-soft: rgba(167, 139, 250, 0.14);
+}
+
+[data-tone="music"] {
+  --rf-tone: var(--rf-uni-music);
+  --rf-tone-soft: rgba(244, 114, 182, 0.14);
+}
+
+[data-tone="games"] {
+  --rf-tone: var(--rf-uni-games);
+  --rf-tone-soft: rgba(34, 211, 238, 0.14);
+}

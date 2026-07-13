@@ -1,0 +1,109 @@
+/* Base RF: fuentes self-hosted, defaults de documento y utilidades a11y. */
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/space-grotesk/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "./reset.css";
+
+html {
+  background: var(--rf-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: var(--rf-font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--rf-font-display);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--rf-primary-600);
+  color: var(--rf-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rf-primary-300);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Scrollbar sutil */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rf-line-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--rf-line-strong);
+  border-radius: var(--rf-radius-full);
+  border: 2px solid var(--rf-bg);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Skip link */
+.rf-skip-link {
+  position: fixed;
+  top: var(--rf-space-3);
+  left: var(--rf-space-3);
+  z-index: var(--rf-z-skip);
+  padding: var(--rf-space-2) var(--rf-space-4);
+  border-radius: var(--rf-radius-md);
+  background: var(--rf-primary-600);
+  color: var(--rf-text);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--rf-motion-fast) var(--rf-ease-out);
+}
+
+.rf-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Texto solo para lectores de pantalla */
+.rf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Kill-switch global de animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,16 +1,15 @@
 :root {
   color-scheme: dark;
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #12110f;
-  color: #f6efe4;
-  --paper: #f6efe4;
-  --muted: #c0b5a4;
-  --line: rgba(246, 239, 228, 0.16);
-  --amber: #d09a58;
-  --red: #c9685b;
-  --olive: #8f9c69;
-  --panel: rgba(25, 23, 20, 0.86);
+  font-family: var(--rf-font-body);
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  --paper: var(--rf-text);
+  --muted: var(--rf-text-muted);
+  --line: var(--rf-line);
+  --amber: var(--rf-uni-music);
+  --red: var(--rf-accent);
+  --olive: var(--rf-uni-games);
+  --panel: var(--rf-panel);
 }
 
 * {
@@ -20,7 +19,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #12110f;
+  background: var(--rf-bg);
 }
 
 a {

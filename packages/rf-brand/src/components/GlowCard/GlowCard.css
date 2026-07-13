@@ -1,0 +1,59 @@
+.rf-glow-card {
+  --rf-glow-x: 50%;
+  --rf-glow-y: 0%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--rf-space-6);
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-lg);
+  background:
+    radial-gradient(420px circle at var(--rf-glow-x) var(--rf-glow-y), var(--rf-tone-soft), transparent 62%),
+    var(--rf-panel);
+  backdrop-filter: blur(14px);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform var(--rf-motion-base) var(--rf-ease-out),
+    border-color var(--rf-motion-base) var(--rf-ease-out),
+    box-shadow var(--rf-motion-base) var(--rf-ease-out);
+}
+
+/* Anillo glow que sigue al puntero (solo el borde, vía mask) */
+.rf-glow-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--rf-glow-x) var(--rf-glow-y),
+    color-mix(in srgb, var(--rf-tone) 55%, transparent),
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--rf-motion-base) var(--rf-ease-out);
+}
+
+.rf-glow-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--rf-tone) 40%, transparent);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.4),
+    0 0 32px color-mix(in srgb, var(--rf-tone) 16%, transparent);
+}
+
+.rf-glow-card:hover::after {
+  opacity: 1;
+}
+
+.rf-glow-card:focus-visible {
+  outline: 2px solid var(--rf-tone);
+  outline-offset: 3px;
+}

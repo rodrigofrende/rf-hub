@@ -1,8 +1,19 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Bot, BriefcaseBusiness, Code2, GitBranch, Home, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Bot, BriefcaseBusiness, Code2, GitBranch, Sparkles } from "lucide-react";
+import { Footer, TopBar } from "@rf/brand";
+import "@rf/brand/tokens.css";
+import "@rf/brand/base.css";
 import "./styles.css";
+
+const footerUniverses = [
+  { label: "RF-hub", href: "https://rf-hub.vercel.app/" },
+  { label: "RF-fit", href: "https://rf-fit.netlify.app/", tone: "fit" },
+  { label: "RF-dev", href: "https://rf-dev.vercel.app/", tone: "dev" },
+  { label: "RF-music", href: "https://rf-music.vercel.app/", tone: "music" },
+  { label: "RF-games", href: "https://rf-games.vercel.app/", tone: "games" }
+];
 
 const careerChapters = [
   {
@@ -334,19 +345,17 @@ function App() {
   );
 
   return (
-    <main>
+    <>
+      <TopBar
+        brandHref="https://rf-hub.vercel.app/"
+        brandAriaLabel="Volver al hub RF"
+        ariaLabel="Navegacion RF-dev"
+        cta={{ label: "Contacto", href: "mailto:hola@rf.dev" }}
+      />
+      <main>
       <section className="hero" aria-labelledby="dev-title">
         <img className="hero-media" src="/assets/rf-dev-hero.png" alt="" />
         <div className="hero-overlay" />
-        <nav className="topbar" aria-label="Navegacion RF-dev">
-          <a className="brand" href="https://rf-hub.vercel.app/" aria-label="Volver al hub RF">
-            <Home size={19} />
-            <span>RF</span>
-          </a>
-          <a className="ghost-link" href="mailto:hola@rf.dev">
-            Contacto <ArrowUpRight size={16} />
-          </a>
-        </nav>
         <motion.div
           className="hero-float"
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -465,7 +474,9 @@ function App() {
           </div>
         )}
       </section>
-    </main>
+      </main>
+      <Footer universes={footerUniverses} github="https://github.com/rodrigofrende" email="hola@rf.dev" />
+    </>
   );
 }
 

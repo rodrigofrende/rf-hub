@@ -1,7 +1,17 @@
-import React from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, Disc3, Guitar, Home, Mic2, Music2, Radio } from "lucide-react";
+import { ArrowUpRight, Disc3, Guitar, Mic2, Music2, Radio } from "lucide-react";
+import { Footer, TopBar } from "@rf/brand";
+import "@rf/brand/tokens.css";
+import "@rf/brand/base.css";
 import "./styles.css";
+
+const footerUniverses = [
+  { label: "RF-hub", href: "https://rf-hub.vercel.app/" },
+  { label: "RF-fit", href: "https://rf-fit.netlify.app/", tone: "fit" },
+  { label: "RF-dev", href: "https://rf-dev.vercel.app/", tone: "dev" },
+  { label: "RF-music", href: "https://rf-music.vercel.app/", tone: "music" },
+  { label: "RF-games", href: "https://rf-games.vercel.app/", tone: "games" }
+];
 
 const pieces = [
   {
@@ -29,19 +39,17 @@ const pieces = [
 
 function App() {
   return (
-    <main>
+    <>
+      <TopBar
+        brandHref="https://rf-hub.vercel.app/"
+        brandAriaLabel="Volver al hub RF"
+        ariaLabel="Navegacion RF-music"
+        cta={{ label: "Contacto", href: "mailto:music@rf.dev" }}
+      />
+      <main>
       <section className="hero" aria-labelledby="music-title">
         <img className="hero-media" src="/assets/rf-music-hero.png" alt="" />
         <div className="hero-overlay" />
-        <nav className="topbar" aria-label="Navegacion RF-music">
-          <a className="brand" href="https://rf-hub.vercel.app/" aria-label="Volver al hub RF">
-            <Home size={19} />
-            <span>RF</span>
-          </a>
-          <a className="ghost-link" href="mailto:music@rf.dev">
-            Contacto <ArrowUpRight size={16} />
-          </a>
-        </nav>
         <div className="hero-content">
           <p className="kicker"><Mic2 size={16} /> RF-music</p>
           <h1 id="music-title">Musica medio cruda, medio buscandose.</h1>
@@ -83,7 +91,9 @@ function App() {
           deja nombrar.
         </p>
       </section>
-    </main>
+      </main>
+      <Footer universes={footerUniverses} github="https://github.com/rodrigofrende" email="music@rf.dev" />
+    </>
   );
 }
 

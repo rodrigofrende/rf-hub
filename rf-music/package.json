@@ -9,7 +9,9 @@
     "preview": "vite preview --host 127.0.0.1 --port 4175"
   },
   "dependencies": {
+    "@rf/brand": "workspace:*",
     "@vitejs/plugin-react": "^5.0.0",
+    "motion": "^12.42.2",
     "vite": "^7.0.0",
     "typescript": "^5.8.0",
     "react": "^19.0.0",
