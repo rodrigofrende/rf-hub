@@ -1,6 +1,6 @@
 # RF Brand Universes
 
-Monorepo pnpm de la constelacion RF: un design system local (`@rf/brand`) + 4 apps Vite/React 19,
+Monorepo pnpm del multiverso RF: un design system local (`@rf/brand`) + 4 apps Vite/React 19,
 antes de separar cada universo en su repo propio.
 
 ## Arquitectura

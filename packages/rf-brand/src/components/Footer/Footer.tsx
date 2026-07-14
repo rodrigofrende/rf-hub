@@ -32,7 +32,7 @@ export function Footer({
   note,
   universesLabel = "Universos",
   signalsLabel = "Señales",
-  fineprint = "Hecho en el mismo taller — React 19 · Vite · pnpm · TypeScript"
+  fineprint = "Hecho en el mismo estudio — React 19 · Vite · pnpm · TypeScript"
 }: FooterProps) {
   return (
     <footer className="rf-footer">

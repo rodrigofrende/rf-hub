@@ -17,12 +17,24 @@ export interface UniverseContent {
   statusLabel: string;
   /** Qué está pasando hoy en este universo (celda "ahora mismo"). */
   nowBody: string;
+  /** Chips tech + dominio de la celda "ahora mismo". */
+  tags: string[];
 }
 
 export interface HubStat {
   value: number;
   suffix?: string;
   label: string;
+}
+
+/** Proyecto real fuera de los universos RF (celda extra, clickeable, del bento "ahora mismo"). */
+export interface ExtraProjectContent {
+  name: string;
+  href: string;
+  status: UniverseStatus;
+  statusLabel: string;
+  body: string;
+  tags: string[];
 }
 
 export interface HubContent {
@@ -55,11 +67,7 @@ export interface HubContent {
     whoBody: string;
     statsTitle: string;
     stats: HubStat[];
-  };
-  workshop: {
-    kicker: string;
-    title: string;
-    body: string;
+    extras: ExtraProjectContent[];
   };
   footer: {
     note: string;

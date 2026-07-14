@@ -31,13 +31,18 @@ export function Hero({ onOpenPalette }: HeroProps) {
     <section className="hub-hero" aria-labelledby="hero-title">
       <GridBackdrop />
       <div className="hub-hero__inner">
-        <Kicker icon={<Sparkles size={14} />}>{content.hero.kicker}</Kicker>
-        <h1 id="hero-title">
-          {content.hero.titleLead}
-          <GradientText animate>{content.hero.titleGradient}</GradientText>
-          {content.hero.titleTail}
-        </h1>
-        <p className="hub-hero__lede">{content.hero.lede}</p>
+        <div className="hub-hero__copy">
+          <Kicker icon={<Sparkles size={14} />}>{content.hero.kicker}</Kicker>
+          <h1 id="hero-title">
+            {content.hero.titleLead}
+            <GradientText animate>{content.hero.titleGradient}</GradientText>
+            {content.hero.titleTail}
+          </h1>
+          <p className="hub-hero__lede">{content.hero.lede}</p>
+          <Button variant="ghost" href="#ahora" className="hub-hero__cta">
+            {content.hero.cta} <ArrowDown size={15} aria-hidden="true" />
+          </Button>
+        </div>
 
         <TerminalWindow title={content.hero.terminalTitle} className="hub-hero__terminal">
           <p className="hub-terminal__command">
@@ -63,20 +68,20 @@ export function Hero({ onOpenPalette }: HeroProps) {
               </li>
             ))}
           </ul>
-          {listingDone ? (
-            <button type="button" className="hub-terminal__tip" onClick={onOpenPalette}>
-              <span className="hub-terminal__prompt" aria-hidden="true">
-                ${" "}
-              </span>
-              {content.hero.tip}
-              <span className="hub-terminal__caret" aria-hidden="true" />
-            </button>
-          ) : null}
+          <button
+            type="button"
+            className={listingDone ? "hub-terminal__tip is-visible" : "hub-terminal__tip"}
+            onClick={onOpenPalette}
+            tabIndex={listingDone ? 0 : -1}
+            aria-hidden={!listingDone}
+          >
+            <span className="hub-terminal__prompt" aria-hidden="true">
+              ${" "}
+            </span>
+            {content.hero.tip}
+            <span className="hub-terminal__caret" aria-hidden="true" />
+          </button>
         </TerminalWindow>
-
-        <Button variant="ghost" href="#ahora" className="hub-hero__cta">
-          {content.hero.cta} <ArrowDown size={15} aria-hidden="true" />
-        </Button>
       </div>
     </section>
   );

@@ -16,9 +16,9 @@ export const en: HubContent = {
   hero: {
     kicker: "An umbrella brand, minus the solemnity",
     titleLead: "RF is a ",
-    titleGradient: "constellation",
+    titleGradient: "multiverse",
     titleTail: " of things I build, try and keep alive.",
-    lede: "Fitness software, a dev portfolio, music and web games under one identity. Every universe has its own weather, but they all come out of the same workshop.",
+    lede: "Fitness software, a dev portfolio, music and web games under one identity. Every universe has its own weather, but they all come out of the same studio.",
     cta: "See what's happening",
     terminalTitle: "rf@void:~",
     command: "rf list --universes",
@@ -33,7 +33,8 @@ export const en: HubContent = {
       terminalDesc: "active product",
       status: "live",
       statusLabel: "in production",
-      nowBody: "Running in production, with real routines and real students. The closest thing to a serious product this workshop has."
+      nowBody: "Running in production, with real routines and real students. The closest thing to a serious product this studio has.",
+      tags: ["React", "PWA", "real routines"]
     },
     {
       name: "RF-dev",
@@ -43,7 +44,8 @@ export const en: HubContent = {
       terminalDesc: "living portfolio",
       status: "building",
       statusLabel: "under construction",
-      nowBody: "Rewriting the journey at two speeds: a story for the curious, a straight signal for recruiters."
+      nowBody: "Rewriting the journey at two speeds: a story for the curious, a straight signal for recruiters.",
+      tags: ["React 19", "TypeScript", "storytelling"]
     },
     {
       name: "RF-music",
@@ -53,7 +55,8 @@ export const en: HubContent = {
       terminalDesc: "artistic side",
       status: "building",
       statusLabel: "in process",
-      nowBody: "Raw ideas building up the courage to become tracks. No rush, no storefront."
+      nowBody: "Raw ideas building up the courage to become tracks. No rush, no storefront.",
+      tags: ["React 19", "Motion", "raw tracks"]
     },
     {
       name: "RF-games",
@@ -63,31 +66,37 @@ export const en: HubContent = {
       terminalDesc: "curated arcade",
       status: "building",
       statusLabel: "prototypes",
-      nowBody: "Playable prototypes waiting for their card. Losing counts as testing too."
+      nowBody: "Playable prototypes waiting for their card. Losing counts as testing too.",
+      tags: ["React 19", "Canvas", "web arcade"]
     }
   ],
   now: {
     kicker: "$ rf status",
-    title: "What's happening in the workshop.",
+    title: "What's happening in the studio.",
     whoTitle: "Who's behind this?",
-    whoBody: "Rodrigo. Frontend by day, RF workshop after hours. I like things with soul that run fast and survive maintenance.",
+    whoBody: "Rodrigo. Frontend by day, RF studio after hours. I like things with soul that run fast and survive maintenance.",
     statsTitle: "Honest numbers",
     stats: [
       { value: 7, suffix: "+", label: "years in the craft" },
       { value: 4, label: "universes" },
       { value: 1, label: "product in production" }
+    ],
+    extras: [
+      {
+        name: "Furia FC",
+        href: "https://furiafutbolclub.netlify.app/",
+        status: "live",
+        statusLabel: "on the pitch",
+        body: "The schedule app for an amateur football team: trainings, matches, attendance and who's driving. Running in production with a real squad.",
+        tags: ["React 19", "Firebase", "real football"]
+      }
     ]
   },
-  workshop: {
-    kicker: "same workshop",
-    title: "Every universe has its own weather, but they all come from the same workshop.",
-    body: "One identity, shared tokens, and components that travel between universes without a disguise. What you're seeing is the RF design system at work."
-  },
   footer: {
-    note: "RF is a constellation of things I build, try and keep alive.",
+    note: "RF is a multiverse of things I build, try and keep alive.",
     universesLabel: "Universes",
     signalsLabel: "Signals",
-    fineprint: "Made in the same workshop — React 19 · Vite · pnpm · TypeScript"
+    fineprint: "Made in the same studio — React 19 · Vite · pnpm · TypeScript"
   },
   palette: {
     label: "Quick navigation",

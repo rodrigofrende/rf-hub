@@ -2,7 +2,7 @@
   "name": "rf-brand-universes",
   "private": true,
   "version": "0.1.0",
-  "description": "Workspace local para prototipar la constelacion RF antes de separar repos.",
+  "description": "Workspace local para prototipar el multiverso RF antes de separar repos.",
   "scripts": {
     "build": "pnpm --recursive build",
     "dev:hub": "pnpm --filter rf-hub dev",

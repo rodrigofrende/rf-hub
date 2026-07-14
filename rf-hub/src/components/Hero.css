@@ -7,16 +7,23 @@
 .hub-hero__inner {
   position: relative;
   display: grid;
-  gap: var(--rf-space-6);
-  justify-items: center;
-  max-width: 860px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  max-width: 1160px;
   margin: 0 auto;
-  text-align: center;
+}
+
+.hub-hero__copy {
+  display: grid;
+  gap: var(--rf-space-6);
+  justify-items: start;
+  text-align: left;
 }
 
 .hub-hero__inner h1 {
   max-width: 780px;
-  font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+  font-size: clamp(2.3rem, 3.6vw, 3.4rem);
   line-height: 1.04;
 }
 
@@ -28,13 +35,29 @@
 }
 
 .hub-hero__terminal {
-  width: min(640px, 100%);
-  margin-top: var(--rf-space-2);
+  width: 100%;
   text-align: left;
 }
 
 .hub-hero__cta {
   margin-top: var(--rf-space-2);
+}
+
+@media (max-width: 980px) {
+  .hub-hero__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .hub-hero__copy {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hub-hero__terminal {
+    width: min(640px, 100%);
+    margin-top: var(--rf-space-2);
+  }
 }
 
 .hub-terminal__command {
@@ -133,8 +156,17 @@
   font-family: var(--rf-font-mono);
   font-size: 0.82rem;
   cursor: pointer;
-  animation: hub-line-in var(--rf-motion-base) var(--rf-ease-out);
   transition: color var(--rf-motion-fast) var(--rf-ease-out);
+  /* Oculto pero ocupando su lugar: si se montara recién al final, el terminal
+     crecería de golpe y saltaría todo el layout. */
+  visibility: hidden;
+  opacity: 0;
+}
+
+.hub-terminal__tip.is-visible {
+  visibility: visible;
+  opacity: 1;
+  animation: hub-line-in var(--rf-motion-base) var(--rf-ease-out);
 }
 
 .hub-terminal__tip:hover {
