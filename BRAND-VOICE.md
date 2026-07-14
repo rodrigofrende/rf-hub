@@ -21,11 +21,12 @@ Guía de wording para todos los universos RF. Se construye en sesiones de wordin
 
 | Sección | Estado |
 |---|---|
-| Hero (kicker, H1, lede, cta, tip) | ⏳ pendiente |
-| Terminal (descripciones por universo) | ⏳ pendiente |
-| Ahora mismo (estados, stats, tags, quién está atrás) | ⏳ pendiente |
-| Footer (nota, labels) | ⏳ pendiente |
-| Palette (placeholder, empty, hints) | ⏳ pendiente |
+| Hero (kicker, H1, lede, cta, tip) | 📝 propuesta aplicada — a cierre de Rodrigo |
+| Terminal (descripciones por universo) | 📝 propuesta aplicada — a cierre de Rodrigo |
+| Ahora mismo (estados, stats, tags, quién está atrás) | 📝 propuesta aplicada — a cierre de Rodrigo |
+| También sale del estudio (proyectos GitHub) | 📝 propuesta aplicada — a cierre de Rodrigo |
+| Footer (nota, labels) | 📝 propuesta aplicada — a cierre de Rodrigo |
+| Palette (placeholder, empty, hints) | 📝 propuesta aplicada — a cierre de Rodrigo |
 | Traducción EN final | ⏳ bloqueada hasta cerrar ES |
 
 ## Decisiones tomadas
@@ -35,3 +36,16 @@ Guía de wording para todos los universos RF. Se construye en sesiones de wordin
 - 2026-07-13 — Se elimina la sección "Mismo taller" (manifiesto + marquee). Los tags de stack
   pasan a chips por universo en "Ahora mismo" (tech + dominio, campo `tags` en `UniverseContent`).
   Los tags de RF-fit son placeholder hasta confirmar su stack real.
+- 2026-07-13 — Los proyectos con deploy real viven en su propia sección **"También sale del
+  estudio"** después de "Ahora mismo": RF-fit (producto insignia) + Furia FC + RF Lottery +
+  RF3D Shop. RF-fit aparece también como universo en "Ahora mismo" porque cuentan cosas
+  distintas: el universo dice qué está pasando; la card muestra el producto con su versión.
+  Cada card muestra una captura real del sitio deployado (assets estáticos JPEG 1024x512 en
+  `public/previews/`, se re-capturan a mano cuando el sitio cambia), versión visible que espeja
+  el `package.json` del repo en formato semver completo (sin releases inventadas) y etapa del
+  proyecto con la escala **en desarrollo → alfa → beta → release** en el LiveBadge.
+- 2026-07-14 — RF-fit está en **beta** (v0.1.5): el universo y la card de proyecto muestran la
+  misma etapa, siempre sincronizados.
+- 2026-07-14 — RF-music se redefine: es un repo para subir pistas de audio propias, no un alter
+  ego musical. La idea está en whitepaper y no se avanzó: se muestra "próximamente" (EN: "coming
+  soon") con status `paused`.

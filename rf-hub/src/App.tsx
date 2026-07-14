@@ -3,6 +3,7 @@ import { CommandPalette, Footer, TopBar, useCommandPalette } from "@rf/brand";
 import type { CommandItem } from "@rf/brand";
 import { Hero } from "./components/Hero";
 import { NowSection } from "./components/NowSection";
+import { ProjectsSection } from "./components/ProjectsSection";
 import { LangToggle } from "./components/LangToggle";
 import { LanguageProvider, useContent } from "./i18n/LanguageProvider";
 import { CONTACT_EMAIL, GITHUB_URL } from "./content";
@@ -67,6 +68,7 @@ function HubShell() {
       <main id="contenido">
         <Hero onOpenPalette={() => setOpen(true)} />
         <NowSection />
+        <ProjectsSection />
       </main>
       <Footer
         universes={content.universes.map((universe) => ({

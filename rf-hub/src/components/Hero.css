@@ -7,7 +7,9 @@
 .hub-hero__inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  /* Columnas proporcionales: con un ancho fijo para el terminal, el copy quedaba
+     aplastado (~310px) justo arriba del breakpoint de 980px. */
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
   max-width: 1160px;

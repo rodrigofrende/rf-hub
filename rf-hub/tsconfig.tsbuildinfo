@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/hero.tsx","./src/components/langtoggle.tsx","./src/components/nowsection.tsx","./src/components/projectssection.tsx","./src/content/en.ts","./src/content/es.ts","./src/content/index.ts","./src/content/types.ts","./src/i18n/languageprovider.tsx","./vite.config.ts"],"version":"5.9.3"}

@@ -27,11 +27,18 @@ export interface HubStat {
   label: string;
 }
 
-/** Proyecto real fuera de los universos RF (celda extra, clickeable, del bento "ahora mismo"). */
-export interface ExtraProjectContent {
+/** Proyecto real del estudio (card clickeable de la sección de proyectos). */
+export interface StudioProjectContent {
   name: string;
   href: string;
+  /** Tono del universo asociado (solo si el proyecto pertenece a uno, ej. RF-fit). */
+  tone?: UniverseTone;
+  /** Captura del sitio deployado (asset local en public/previews/). */
+  image: string;
+  /** Versión visible, sin la "v" (espeja el package.json del repo). */
+  version?: string;
   status: UniverseStatus;
+  /** Etapa del proyecto: "en desarrollo" | "alfa" | "beta" | "release" (texto libre por idioma). */
   statusLabel: string;
   body: string;
   tags: string[];
@@ -67,7 +74,11 @@ export interface HubContent {
     whoBody: string;
     statsTitle: string;
     stats: HubStat[];
-    extras: ExtraProjectContent[];
+  };
+  projects: {
+    kicker: string;
+    title: string;
+    items: StudioProjectContent[];
   };
   footer: {
     note: string;

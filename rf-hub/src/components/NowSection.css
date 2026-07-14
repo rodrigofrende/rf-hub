@@ -9,52 +9,6 @@
   gap: var(--rf-space-3);
 }
 
-.hub-now__cell-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rf-space-2);
-}
-
-.hub-now__name {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--rf-space-1);
-  color: var(--rf-tone);
-  font-family: var(--rf-font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.hub-now__body {
-  margin: 0;
-  color: var(--rf-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.65;
-}
-
-.hub-now__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--rf-space-2);
-  margin: auto 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hub-now__chip {
-  padding: var(--rf-space-1) var(--rf-space-3);
-  border: 1px solid var(--rf-line);
-  border-radius: var(--rf-radius-full);
-  color: var(--rf-tone);
-  font-family: var(--rf-font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
 .hub-now__stats {
   display: grid;
   gap: var(--rf-space-4);
