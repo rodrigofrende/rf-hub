@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { externalRel } from "../../utils/links";
 import type { UniverseTone } from "../../tokens/tokens";
 import "./TopBar.css";
@@ -16,6 +17,8 @@ export interface TopBarProps {
   /** aria-label del logo cuando el destino no es la raíz (ej. "Volver al hub RF"). */
   brandAriaLabel?: string;
   links?: TopBarLink[];
+  /** Controles extra a la derecha (ej. toggle de idioma, botón ⌘K). */
+  actions?: ReactNode;
   /** Link destacado a la derecha (ej. GitHub o Contacto). */
   cta?: TopBarLink;
   ariaLabel?: string;
@@ -27,6 +30,7 @@ export function TopBar({
   brandLabel = "RF",
   brandAriaLabel,
   links = [],
+  actions,
   cta,
   ariaLabel = "Navegación principal"
 }: TopBarProps) {
@@ -53,6 +57,7 @@ export function TopBar({
             ))}
           </ul>
         ) : null}
+        {actions ? <div className="rf-topbar__actions">{actions}</div> : null}
         {cta ? (
           <a className="rf-topbar__cta" href={cta.href} rel={externalRel(cta.href)}>
             {cta.label}

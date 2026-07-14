@@ -71,9 +71,26 @@
   box-shadow: 0 0 8px var(--rf-tone);
 }
 
+.rf-topbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rf-space-2);
+  margin-left: auto;
+}
+
+.rf-topbar__links ~ .rf-topbar__actions {
+  margin-left: 0;
+}
+
+.rf-topbar__links ~ .rf-topbar__cta,
+.rf-topbar__actions ~ .rf-topbar__cta {
+  margin-left: 0;
+}
+
 .rf-topbar__cta {
   display: inline-flex;
   align-items: center;
+  margin-left: auto;
   min-height: 36px;
   padding: 0 var(--rf-space-4);
   border: 1px solid var(--rf-line);

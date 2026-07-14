@@ -1,0 +1,65 @@
+.rf-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rf-timeline__item {
+  position: relative;
+  padding: 0 0 var(--rf-space-8) var(--rf-space-8);
+}
+
+/* Conector vertical */
+.rf-timeline__item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  bottom: 0;
+  width: 1px;
+  background: var(--rf-line);
+}
+
+.rf-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.rf-timeline__item:last-child::before {
+  display: none;
+}
+
+.rf-timeline__dot {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--rf-radius-full);
+  background: var(--rf-tone);
+  box-shadow: 0 0 12px var(--rf-tone);
+}
+
+.rf-timeline__content {
+  display: grid;
+  gap: var(--rf-space-2);
+}
+
+.rf-timeline__marker {
+  color: var(--rf-tone);
+  font-family: var(--rf-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rf-timeline__title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--rf-text);
+}
+
+.rf-timeline__content p {
+  margin: 0;
+  color: var(--rf-text-muted);
+  line-height: 1.65;
+}

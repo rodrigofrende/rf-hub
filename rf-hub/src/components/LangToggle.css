@@ -1,0 +1,32 @@
+.hub-lang {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-full);
+  background: rgba(167, 139, 250, 0.06);
+}
+
+.hub-lang__option {
+  padding: var(--rf-space-1) var(--rf-space-3);
+  border: none;
+  border-radius: var(--rf-radius-full);
+  background: transparent;
+  color: var(--rf-text-muted);
+  font-family: var(--rf-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    color var(--rf-motion-fast) var(--rf-ease-out),
+    background var(--rf-motion-fast) var(--rf-ease-out);
+}
+
+.hub-lang__option[aria-pressed="true"] {
+  background: var(--rf-primary-600);
+  color: #ffffff;
+}
+
+.hub-lang__option:not([aria-pressed="true"]):hover {
+  color: var(--rf-text);
+}

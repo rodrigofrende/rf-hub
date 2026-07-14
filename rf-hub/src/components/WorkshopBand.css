@@ -8,38 +8,36 @@
   display: grid;
   gap: var(--rf-space-4);
   justify-items: center;
-  padding: clamp(32px, 6vw, 56px);
+  padding: clamp(32px, 6vw, 56px) 0 clamp(24px, 4vw, 40px);
   border: 1px solid var(--rf-line);
   border-radius: var(--rf-radius-lg);
   background:
     radial-gradient(70% 100% at 50% 0%, rgba(139, 92, 246, 0.12), transparent 70%),
     var(--rf-panel);
   text-align: center;
+  overflow: hidden;
 }
 
 .hub-workshop__inner h2 {
   max-width: 640px;
+  padding: 0 var(--rf-space-6);
   font-size: clamp(1.6rem, 3.4vw, 2.6rem);
   line-height: 1.1;
 }
 
 .hub-workshop__inner p {
   max-width: 520px;
+  padding: 0 var(--rf-space-6);
   color: var(--rf-text-muted);
   line-height: 1.7;
 }
 
-.hub-workshop__stack {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--rf-space-2);
-  margin: var(--rf-space-3) 0 0;
-  padding: 0;
-  list-style: none;
+.hub-workshop__marquee {
+  width: 100%;
+  margin-top: var(--rf-space-4);
 }
 
-.hub-workshop__stack li {
+.hub-workshop__chip {
   padding: var(--rf-space-1) var(--rf-space-3);
   border: 1px solid var(--rf-line);
   border-radius: var(--rf-radius-full);
@@ -47,4 +45,5 @@
   font-family: var(--rf-font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }

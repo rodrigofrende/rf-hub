@@ -1,0 +1,78 @@
+.rf-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(140px, auto);
+  gap: var(--rf-space-4);
+}
+
+.rf-bento__cell {
+  display: flex;
+  min-width: 0;
+}
+
+.rf-bento__card {
+  flex: 1;
+}
+
+.rf-bento__cell--c3 {
+  grid-column: span 3;
+}
+
+.rf-bento__cell--c4 {
+  grid-column: span 4;
+}
+
+.rf-bento__cell--c6 {
+  grid-column: span 6;
+}
+
+.rf-bento__cell--c8 {
+  grid-column: span 8;
+}
+
+.rf-bento__cell--c12 {
+  grid-column: span 12;
+}
+
+.rf-bento__cell--r2 {
+  grid-row: span 2;
+}
+
+@media (max-width: 980px) {
+  .rf-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .rf-bento__cell--c3 {
+    grid-column: span 3;
+  }
+
+  .rf-bento__cell--c4 {
+    grid-column: span 3;
+  }
+
+  .rf-bento__cell--c6,
+  .rf-bento__cell--c8,
+  .rf-bento__cell--c12 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .rf-bento {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .rf-bento__cell--c3,
+  .rf-bento__cell--c4,
+  .rf-bento__cell--c6,
+  .rf-bento__cell--c8,
+  .rf-bento__cell--c12 {
+    grid-column: span 1;
+  }
+
+  .rf-bento__cell--r2 {
+    grid-row: span 1;
+  }
+}

@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
-import { Button, GridBackdrop, Kicker, TerminalWindow, TypeText } from "@rf/brand";
-import { GITHUB_URL, universes } from "../content";
+import { Button, GradientText, GridBackdrop, Kicker, TerminalWindow, TypeText } from "@rf/brand";
+import { useContent } from "../i18n/LanguageProvider";
 import "./Hero.css";
 
-const COMMAND = "rf list --universes";
 const LINE_STAGGER_MS = 170;
 
-export function Hero() {
+interface HeroProps {
+  onOpenPalette: () => void;
+}
+
+export function Hero({ onOpenPalette }: HeroProps) {
+  const content = useContent();
+  const { universes } = content;
   const reduceMotion = useReducedMotion() === true;
   const [commandDone, setCommandDone] = useState(false);
   const [visibleLines, setVisibleLines] = useState(0);
@@ -17,7 +22,7 @@ export function Hero() {
     if (!commandDone || reduceMotion || visibleLines >= universes.length) return undefined;
     const timer = window.setTimeout(() => setVisibleLines((count) => count + 1), LINE_STAGGER_MS);
     return () => window.clearTimeout(timer);
-  }, [commandDone, visibleLines, reduceMotion]);
+  }, [commandDone, visibleLines, reduceMotion, universes.length]);
 
   const shown = reduceMotion ? universes.length : visibleLines;
   const listingDone = shown >= universes.length;
@@ -26,33 +31,21 @@ export function Hero() {
     <section className="hub-hero" aria-labelledby="hero-title">
       <GridBackdrop />
       <div className="hub-hero__inner">
-        <div className="hub-hero__copy">
-          <Kicker icon={<Sparkles size={14} />}>Marca paraguas, sin ponerse solemne</Kicker>
-          <h1 id="hero-title">
-            RF es una <span className="hub-hero__gradient">constelacion</span> de cosas que hago, pruebo y
-            sostengo.
-          </h1>
-          <p className="hub-hero__lede">
-            Software fitness, portfolio dev, musica y juegos web conviviendo bajo una misma identidad. Cada
-            universo tiene su clima, pero todos salen del mismo taller.
-          </p>
-          <div className="hub-hero__actions">
-            <Button href="#universos">
-              Explorar universos <ArrowDown size={16} aria-hidden="true" />
-            </Button>
-            <Button variant="ghost" href={GITHUB_URL}>
-              GitHub <ArrowUpRight size={15} aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
+        <Kicker icon={<Sparkles size={14} />}>{content.hero.kicker}</Kicker>
+        <h1 id="hero-title">
+          {content.hero.titleLead}
+          <GradientText animate>{content.hero.titleGradient}</GradientText>
+          {content.hero.titleTail}
+        </h1>
+        <p className="hub-hero__lede">{content.hero.lede}</p>
 
-        <TerminalWindow title="rf@void:~" className="hub-hero__terminal">
+        <TerminalWindow title={content.hero.terminalTitle} className="hub-hero__terminal">
           <p className="hub-terminal__command">
             <span className="hub-terminal__prompt" aria-hidden="true">
               ${" "}
             </span>
             <TypeText
-              text={COMMAND}
+              text={content.hero.command}
               startDelay={500}
               caret={!commandDone}
               onDone={() => setCommandDone(true)}
@@ -64,19 +57,26 @@ export function Hero() {
                 <a href={universe.href} data-tone={universe.tone} rel="noopener noreferrer">
                   <span className="hub-terminal__dot" aria-hidden="true" />
                   <span className="hub-terminal__name">{universe.command}</span>
-                  <span className="hub-terminal__desc">{universe.eyebrow.toLowerCase()}</span>
+                  <span className="hub-terminal__desc">{universe.terminalDesc}</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
             ))}
           </ul>
           {listingDone ? (
-            <p className="hub-terminal__idle" aria-hidden="true">
-              <span className="hub-terminal__prompt">$ </span>
-              <span className="hub-terminal__caret" />
-            </p>
+            <button type="button" className="hub-terminal__tip" onClick={onOpenPalette}>
+              <span className="hub-terminal__prompt" aria-hidden="true">
+                ${" "}
+              </span>
+              {content.hero.tip}
+              <span className="hub-terminal__caret" aria-hidden="true" />
+            </button>
           ) : null}
         </TerminalWindow>
+
+        <Button variant="ghost" href="#ahora" className="hub-hero__cta">
+          {content.hero.cta} <ArrowDown size={15} aria-hidden="true" />
+        </Button>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-/* Shell del hub: fondo global y ajustes de página. */
+/* Shell del hub: fondo global y controles propios del TopBar. */
 body {
   background:
     radial-gradient(80% 60% at 50% -10%, rgba(19, 14, 30, 0.9), transparent 70%),
@@ -7,4 +7,28 @@ body {
 
 main {
   min-height: 60vh;
+}
+
+.hub-palette-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 0 var(--rf-space-3);
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-sm);
+  background: rgba(167, 139, 250, 0.06);
+  color: var(--rf-text-muted);
+  font-family: var(--rf-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--rf-motion-fast) var(--rf-ease-out),
+    border-color var(--rf-motion-fast) var(--rf-ease-out);
+}
+
+.hub-palette-button:hover {
+  color: var(--rf-text);
+  border-color: var(--rf-line-strong);
 }

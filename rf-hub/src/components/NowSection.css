@@ -1,0 +1,68 @@
+.hub-now {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--rf-space-16) clamp(18px, 4vw, 56px) var(--rf-space-8);
+  scroll-margin-top: 80px;
+}
+
+.hub-now__cell {
+  gap: var(--rf-space-3);
+}
+
+.hub-now__cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rf-space-2);
+}
+
+.hub-now__name {
+  color: var(--rf-tone);
+  font-family: var(--rf-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hub-now__body {
+  margin: 0;
+  color: var(--rf-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.hub-now__stats {
+  display: grid;
+  gap: var(--rf-space-4);
+  margin: var(--rf-space-2) 0 0;
+}
+
+.hub-now__stats div {
+  display: grid;
+  gap: 2px;
+}
+
+.hub-now__stats dd {
+  margin: 0;
+  font-size: 1.9rem;
+  color: var(--rf-text);
+}
+
+.hub-now__stats dt {
+  color: var(--rf-text-muted);
+  font-family: var(--rf-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hub-now__who {
+  align-items: center;
+  text-align: center;
+}
+
+.hub-now__who-body {
+  max-width: 560px;
+  font-size: 1.05rem;
+}

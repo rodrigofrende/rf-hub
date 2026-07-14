@@ -1,24 +1,26 @@
 import { Wrench } from "lucide-react";
-import { Kicker, Reveal } from "@rf/brand";
+import { Kicker, Marquee, Reveal } from "@rf/brand";
+import { useContent } from "../i18n/LanguageProvider";
+import { STACK } from "../content";
 import "./WorkshopBand.css";
 
-const stack = ["React 19", "Vite 7", "pnpm", "TypeScript", "Motion"] as const;
-
 export function WorkshopBand() {
+  const content = useContent();
+
   return (
     <section className="hub-workshop" aria-labelledby="taller-title">
       <Reveal>
         <div className="hub-workshop__inner">
-          <Kicker icon={<Wrench size={14} />}>Mismo taller</Kicker>
-          <h2 id="taller-title">Cada universo tiene su clima, pero todos salen del mismo taller.</h2>
-          <p>
-            Una sola identidad, tokens compartidos y componentes que viajan entre universos sin disfrazarse.
-          </p>
-          <ul className="hub-workshop__stack" aria-label="Stack del taller">
-            {stack.map((item) => (
-              <li key={item}>{item}</li>
+          <Kicker icon={<Wrench size={14} />}>{content.workshop.kicker}</Kicker>
+          <h2 id="taller-title">{content.workshop.title}</h2>
+          <p>{content.workshop.body}</p>
+          <Marquee className="hub-workshop__marquee" duration={24}>
+            {[...STACK, ...STACK].map((item, index) => (
+              <span key={`${item}-${index}`} className="hub-workshop__chip">
+                {item}
+              </span>
             ))}
-          </ul>
+          </Marquee>
         </div>
       </Reveal>
     </section>

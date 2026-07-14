@@ -71,6 +71,7 @@
 
   /* Z-index */
   --rf-z-topbar: 50;
+  --rf-z-overlay: 90;
   --rf-z-skip: 100;
 }
 

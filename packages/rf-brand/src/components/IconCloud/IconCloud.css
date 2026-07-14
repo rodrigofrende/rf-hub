@@ -1,0 +1,77 @@
+.rf-icon-cloud {
+  position: relative;
+  width: var(--rf-cloud-size);
+  height: var(--rf-cloud-size);
+  margin: 0 auto;
+}
+
+.rf-icon-cloud__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.rf-icon-cloud__ring {
+  position: absolute;
+  inset: 0;
+  animation: rf-orbit var(--rf-ring-duration, 22s) linear infinite;
+}
+
+.rf-icon-cloud__ring[data-reverse] {
+  animation-direction: reverse;
+}
+
+/* Círculo guía del anillo */
+.rf-icon-cloud__ring::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--rf-ring-radius) * 2);
+  height: calc(var(--rf-ring-radius) * 2);
+  transform: translate(-50%, -50%);
+  border: 1px dashed var(--rf-line);
+  border-radius: var(--rf-radius-full);
+}
+
+.rf-icon-cloud__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(var(--rf-item-angle)) translateX(var(--rf-ring-radius))
+    rotate(calc(-1 * var(--rf-item-angle)));
+}
+
+.rf-icon-cloud__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-full);
+  background: var(--rf-panel-strong);
+  color: var(--rf-primary-300);
+  animation: rf-orbit var(--rf-ring-duration, 22s) linear infinite reverse;
+}
+
+.rf-icon-cloud__ring[data-reverse] .rf-icon-cloud__icon {
+  animation-direction: normal;
+}
+
+@keyframes rf-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-icon-cloud__ring,
+  .rf-icon-cloud__icon {
+    animation: none;
+  }
+}

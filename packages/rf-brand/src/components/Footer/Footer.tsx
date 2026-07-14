@@ -17,9 +17,23 @@ export interface FooterProps {
   email?: string;
   /** Línea de identidad junto al logo. */
   note?: string;
+  /** Encabezado de la columna de universos. */
+  universesLabel?: string;
+  /** Encabezado de la columna de contacto. */
+  signalsLabel?: string;
+  /** Línea final de cierre. */
+  fineprint?: string;
 }
 
-export function Footer({ universes = [], github, email, note }: FooterProps) {
+export function Footer({
+  universes = [],
+  github,
+  email,
+  note,
+  universesLabel = "Universos",
+  signalsLabel = "Señales",
+  fineprint = "Hecho en el mismo taller — React 19 · Vite · pnpm · TypeScript"
+}: FooterProps) {
   return (
     <footer className="rf-footer">
       <div className="rf-footer__inner">
@@ -31,8 +45,8 @@ export function Footer({ universes = [], github, email, note }: FooterProps) {
         </div>
 
         {universes.length > 0 ? (
-          <nav className="rf-footer__col" aria-label="Universos RF">
-            <span className="rf-footer__heading">Universos</span>
+          <nav className="rf-footer__col" aria-label={universesLabel}>
+            <span className="rf-footer__heading">{universesLabel}</span>
             <ul>
               {universes.map((universe) => (
                 <li key={universe.href}>
@@ -48,7 +62,7 @@ export function Footer({ universes = [], github, email, note }: FooterProps) {
 
         {github || email ? (
           <div className="rf-footer__col">
-            <span className="rf-footer__heading">Señales</span>
+            <span className="rf-footer__heading">{signalsLabel}</span>
             <ul>
               {github ? (
                 <li>
@@ -66,7 +80,7 @@ export function Footer({ universes = [], github, email, note }: FooterProps) {
           </div>
         ) : null}
       </div>
-      <p className="rf-footer__fine">Hecho en el mismo taller — React 19 · Vite · pnpm · TypeScript</p>
+      <p className="rf-footer__fine">{fineprint}</p>
     </footer>
   );
 }
