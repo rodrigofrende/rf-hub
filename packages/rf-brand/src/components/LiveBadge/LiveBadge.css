@@ -1,0 +1,67 @@
+.rf-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rf-space-2);
+  padding: var(--rf-space-1) var(--rf-space-3);
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius-full);
+  background: var(--rf-panel);
+  color: var(--rf-text-muted);
+  font-family: var(--rf-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rf-live-badge__dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--rf-radius-full);
+  background: var(--rf-tone);
+  box-shadow: 0 0 8px var(--rf-tone);
+}
+
+/* Onda expansiva del estado live */
+.rf-live-badge[data-status="live"] .rf-live-badge__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--rf-tone);
+  animation: rf-live-ping 1.8s var(--rf-ease-out) infinite;
+}
+
+.rf-live-badge[data-status="building"] .rf-live-badge__dot {
+  background: #febc2e;
+  box-shadow: 0 0 8px #febc2e;
+  animation: rf-live-blink 2.4s ease-in-out infinite;
+}
+
+.rf-live-badge[data-status="paused"] .rf-live-badge__dot {
+  background: var(--rf-text-muted);
+  box-shadow: none;
+}
+
+@keyframes rf-live-ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes rf-live-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}

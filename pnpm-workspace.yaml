@@ -1,4 +1,5 @@
 packages:
+  - "packages/*"
   - "rf-hub"
   - "rf-dev"
   - "rf-music"

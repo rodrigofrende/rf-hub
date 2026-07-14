@@ -1,0 +1,28 @@
+.rf-gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--rf-primary-400),
+    var(--rf-accent),
+    var(--rf-primary-400)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rf-gradient-text[data-animate] {
+  animation: rf-gradient-sweep 6s linear infinite;
+}
+
+@keyframes rf-gradient-sweep {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-gradient-text[data-animate] {
+    animation: none;
+  }
+}

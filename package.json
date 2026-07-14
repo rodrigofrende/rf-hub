@@ -2,13 +2,26 @@
   "name": "rf-brand-universes",
   "private": true,
   "version": "0.1.0",
-  "description": "Workspace local para prototipar la constelacion RF antes de separar repos.",
+  "description": "Workspace local para prototipar el multiverso RF antes de separar repos.",
   "scripts": {
     "build": "pnpm --recursive build",
     "dev:hub": "pnpm --filter rf-hub dev",
     "dev:dev": "pnpm --filter rf-dev dev",
     "dev:music": "pnpm --filter rf-music dev",
-    "dev:games": "pnpm --filter rf-games dev"
+    "dev:games": "pnpm --filter rf-games dev",
+    "lint": "eslint .",
+    "typecheck": "pnpm --recursive run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "eslint": "^9.20.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.22.0"
+  }
 }

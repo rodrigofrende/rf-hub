@@ -1,0 +1,39 @@
+@property --rf-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.rf-border-beam {
+  position: absolute;
+  inset: calc(-1 * var(--rf-beam-width, 1px));
+  border-radius: inherit;
+  padding: var(--rf-beam-width, 1px);
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--rf-beam-angle),
+    transparent 0%,
+    transparent calc(100% - var(--rf-beam-size, 14%)),
+    color-mix(in srgb, var(--rf-tone) 70%, transparent) calc(100% - var(--rf-beam-size, 14%) / 2),
+    var(--rf-accent) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: rf-beam-spin var(--rf-beam-duration, 6s) linear infinite;
+}
+
+@keyframes rf-beam-spin {
+  to {
+    --rf-beam-angle: 360deg;
+  }
+}
+
+/* Fallback estático: navegadores sin @property y reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .rf-border-beam {
+    animation: none;
+    background: color-mix(in srgb, var(--rf-tone) 30%, transparent);
+  }
+}

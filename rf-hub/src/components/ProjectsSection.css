@@ -1,0 +1,10 @@
+.hub-projects {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--rf-space-8) clamp(18px, 4vw, 56px) var(--rf-space-16);
+  scroll-margin-top: 80px;
+}
+
+.hub-projects__cell {
+  gap: var(--rf-space-3);
+}

@@ -1,7 +1,17 @@
-import React from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, Gamepad2, Home, Joystick, Swords, WandSparkles } from "lucide-react";
+import { ArrowUpRight, Gamepad2, Joystick, Swords, WandSparkles } from "lucide-react";
+import { Footer, TopBar } from "@rf/brand";
+import "@rf/brand/tokens.css";
+import "@rf/brand/base.css";
 import "./styles.css";
+
+const footerUniverses = [
+  { label: "RF-hub", href: "https://rf-hub.vercel.app/" },
+  { label: "RF-fit", href: "https://rf-fit.netlify.app/", tone: "fit" },
+  { label: "RF-dev", href: "https://rf-dev.vercel.app/", tone: "dev" },
+  { label: "RF-music", href: "https://rf-music.vercel.app/", tone: "music" },
+  { label: "RF-games", href: "https://rf-games.vercel.app/", tone: "games" }
+];
 
 const games = [
   {
@@ -32,19 +42,17 @@ const games = [
 
 function App() {
   return (
-    <main>
+    <>
+      <TopBar
+        brandHref="https://rf-hub.vercel.app/"
+        brandAriaLabel="Volver al hub RF"
+        ariaLabel="Navegacion RF-games"
+        cta={{ label: "Universos", href: "https://rf-hub.vercel.app/" }}
+      />
+      <main>
       <section className="hero" aria-labelledby="games-title">
         <img className="hero-media" src="/assets/rf-games-hero.png" alt="" />
         <div className="hero-overlay" />
-        <nav className="topbar" aria-label="Navegacion RF-games">
-          <a className="brand" href="https://rf-hub.vercel.app/" aria-label="Volver al hub RF">
-            <Home size={19} />
-            <span>RF</span>
-          </a>
-          <a className="ghost-link" href="https://rf-hub.vercel.app/">
-            Universos <ArrowUpRight size={16} />
-          </a>
-        </nav>
         <div className="hero-content">
           <p className="kicker"><Gamepad2 size={16} /> RF-games</p>
           <h1 id="games-title">Un arcade chico para juegos con caracter.</h1>
@@ -82,7 +90,9 @@ function App() {
           })}
         </div>
       </section>
-    </main>
+      </main>
+      <Footer universes={footerUniverses} github="https://github.com/rodrigofrende" email="hola@rf.dev" />
+    </>
   );
 }
 

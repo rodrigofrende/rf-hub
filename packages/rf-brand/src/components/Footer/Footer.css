@@ -1,0 +1,99 @@
+.rf-footer {
+  margin-top: var(--rf-space-16);
+  border-top: 1px solid var(--rf-line);
+  background: linear-gradient(180deg, transparent, rgba(19, 14, 30, 0.6));
+}
+
+.rf-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(140px, 1fr));
+  gap: var(--rf-space-8);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--rf-space-12) clamp(16px, 4vw, 32px) var(--rf-space-8);
+}
+
+.rf-footer__brand {
+  display: grid;
+  gap: var(--rf-space-4);
+  align-content: start;
+}
+
+.rf-footer__brand p {
+  color: var(--rf-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 320px;
+}
+
+.rf-footer__logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rf-radius-md);
+  background: linear-gradient(135deg, var(--rf-primary-500), var(--rf-accent));
+  color: #0b0812;
+  font-family: var(--rf-font-display);
+  font-weight: 700;
+}
+
+.rf-footer__col {
+  display: grid;
+  gap: var(--rf-space-3);
+  align-content: start;
+}
+
+.rf-footer__heading {
+  color: var(--rf-text);
+  font-family: var(--rf-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rf-footer__col ul {
+  display: grid;
+  gap: var(--rf-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rf-footer__col a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rf-space-2);
+  color: var(--rf-text-muted);
+  font-size: 0.92rem;
+  transition: color var(--rf-motion-fast) var(--rf-ease-out);
+}
+
+.rf-footer__col a:hover {
+  color: var(--rf-text);
+}
+
+.rf-footer__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--rf-radius-full);
+  background: var(--rf-tone);
+  box-shadow: 0 0 8px var(--rf-tone);
+}
+
+.rf-footer__fine {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: var(--rf-space-5) clamp(16px, 4vw, 32px) var(--rf-space-8);
+  border-top: 1px solid var(--rf-line);
+  color: var(--rf-text-muted);
+  font-family: var(--rf-font-mono);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 720px) {
+  .rf-footer__inner {
+    grid-template-columns: 1fr;
+    gap: var(--rf-space-6);
+  }
+}
